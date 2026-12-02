@@ -18,7 +18,8 @@ public class EventRepository : IEventRepository
     public async Task<Event?> GetByIdAsync(int id)
     {
         return await _context.Events
-            .Include(e => e.Lokallag)
-            .FirstOrDefaultAsync(e => e.Id == id);
+            .Where(e => e.Id == id)
+            .FirstOrDefaultAsync();
+        // hent første den finner, hvis ikke null
     }
 }

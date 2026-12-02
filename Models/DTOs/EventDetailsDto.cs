@@ -3,16 +3,16 @@ namespace Lokallagsportalen.Models.DTOs;
 public class EventDetailsDto
 {
     public int Id { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public string Description { get; set; } = string.Empty;
-    public string Location { get; set; } = string.Empty;
-    public DateTime StartsAt { get; set; }
-    public DateTime? EndsAt { get; set; }
-    public string GroupName { get; set; } = string.Empty;
+    public string Name { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public string Location { get; set; } = null!;
+    public DateTime StartTime { get; set; }
+    public DateTime? EndTime { get; set; }
+    public DateTime RegisterDeadline { get; set; }
     public int? Capacity { get; set; }
-    public DateTime RegistrationDeadline { get; set; }
-    public int RegisteredCount { get; set; }
-    public int? SpotsLeft { get; set; }
-    public bool IsRegistrationOpen { get; set; }
-    
+    public int? AgeLimit { get; set; }
+    public int LokallagId { get; set; }
+    public Lokallag Lokallag { get; set; } = null!;
+
+    public List<Registration> Registrations { get; set; } = [];
 }
