@@ -28,9 +28,13 @@ public class EventDetailsService : IEventDetailsService
             Location = ev.Location,
             StartTime = ev.StartTime,
             EndTime = ev.EndTime,
-            Capacity = ev.Capacity,
             RegisterDeadline = ev.RegisterDeadline,
+            Capacity = ev.Capacity,
+            AgeLimit = ev.AgeLimit,
+            LokallagId = ev.LokallagId,
+            LokallagName = ev.Lokallag.Name,
+            ParishName = ev.Lokallag.Parish.Name,
+            CityName = ev.Lokallag.Parish.City.Name
         };
-        
     }
 }

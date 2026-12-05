@@ -12,7 +12,8 @@ public class EventDetailsDto
     public int? Capacity { get; set; }
     public int? AgeLimit { get; set; }
     public int LokallagId { get; set; }
-    public Lokallag Lokallag { get; set; } = null!;
-
-    public List<Registration> Registrations { get; set; } = [];
+    
+    public string LokallagName { get; set; } = null!;
+    public string ParishName { get; set; } = null!;
+    public string CityName { get; set; } = null!;
 }

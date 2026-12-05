@@ -1,5 +1,9 @@
 using Lokallagsportalen.Data;
 using Lokallagsportalen.Exceptions;
+using Lokallagsportalen.Repositories;
+using Lokallagsportalen.Repositories.Interfaces;
+using Lokallagsportalen.Services;
+using Lokallagsportalen.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +19,9 @@ builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IEventDetailsService, EventDetailsService>();
 
 var app = builder.Build();
 
