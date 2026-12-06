@@ -18,6 +18,7 @@ public class EventRepository : IEventRepository
     public async Task<Event?> GetByIdAsync(int id)
     {
         return await _context.Events
+            .AsNoTracking()
             .Include(e => e.Lokallag)
             .ThenInclude(l => l.Parish)
             .ThenInclude(p => p.City)
