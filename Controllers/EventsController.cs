@@ -1,0 +1,25 @@
+using Lokallagsportalen.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Lokallagsportalen.Controllers;
+
+
+[Route("api/[controller]")]
+[ApiController]
+public class EventsController : ControllerBase
+{
+    private readonly IEventService _eventService;
+
+    public EventsController(IEventService eventService)
+    {
+        _eventService = eventService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Get()
+    {
+        var events = await _eventService.GetUpcomingAsync();
+        
+        return Ok(events);
+    }
+}
