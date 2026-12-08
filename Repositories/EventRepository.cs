@@ -15,6 +15,7 @@ public class EventRepository : IEventRepository
     public async Task<List<Event>> GetUpcomingAsync()
     {
         return await _context.Events
+            .AsNoTracking()
             .Where(e => e.StartTime > DateTime.UtcNow)
             .OrderBy(e => e.StartTime)
             .Include(e => e.Lokallag)

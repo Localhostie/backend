@@ -1,3 +1,4 @@
+using Lokallagsportalen.DTOs;
 using Lokallagsportalen.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,9 @@ public class EventsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> Get()
+    [ProducesResponseType(200, Type = typeof(List<EventSummaryDto>))]
+    
+    public async Task<IActionResult> GetUpcomingEvents()
     {
         var events = await _eventService.GetUpcomingAsync();
         

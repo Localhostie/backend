@@ -24,6 +24,9 @@ public class EventService : IEventService
             Location = e.Location,
             LokallagName = e.Lokallag.Name,
             StartTime = e.StartTime,
+            EndTime = e.EndTime,
+            Capacity = e.Capacity,
+            AgeLimit = e.AgeLimit,
             
         }).ToList();
     }
