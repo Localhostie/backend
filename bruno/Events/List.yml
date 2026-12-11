@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: http://localhost:5209/api/events
+  url: http://localhost:5209/api/events/upcoming
   auth: inherit
 
 settings:

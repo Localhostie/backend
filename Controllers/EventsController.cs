@@ -21,7 +21,7 @@ public class EventsController : ControllerBase
         _eventDetailsService = eventDetailsService;
     }
 
-    [HttpGet]
+    [HttpGet("upcoming")]
     [ProducesResponseType(200, Type = typeof(List<EventSummaryDto>))]
     
     public async Task<IActionResult> GetUpcomingEvents()
