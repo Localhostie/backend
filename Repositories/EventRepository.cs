@@ -1,4 +1,4 @@
-﻿using Lokallagsportalen.Data;
+using Lokallagsportalen.Data;
 using Lokallagsportalen.Models;
 using Lokallagsportalen.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +14,18 @@ public class EventRepository : IEventRepository
     {
         _context = context;
     }
-
+    
+    // Henter alle kommende arrangementer, sortert etter starttid.
+    public async Task<List<Event>> GetUpcomingAsync()
+    {
+        return await _context.Events
+            .AsNoTracking()
+            .Where(e => e.StartTime > DateTime.UtcNow)
+            .OrderBy(e => e.StartTime)
+            .Include(e => e.Lokallag)
+            .ToListAsync();
+    }
+    
     public async Task<Event?> GetByIdAsync(int id)
     {
         return await _context.Events

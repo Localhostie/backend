@@ -13,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
+
 builder.Services.AddExceptionHandler<AppExceptionHandler>();
 builder.Services.AddProblemDetails();
 
@@ -22,6 +23,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IEventDetailsService, EventDetailsService>();
+builder.Services.AddScoped<IEventService, EventService>();
+
 
 var app = builder.Build();
 

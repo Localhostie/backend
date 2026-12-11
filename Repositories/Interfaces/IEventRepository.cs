@@ -1,8 +1,9 @@
-﻿using Lokallagsportalen.Models;
-
 namespace Lokallagsportalen.Repositories.Interfaces;
+using Lokallagsportalen.Models;
 
 public interface IEventRepository
 {
-    public Task<Event?> GetByIdAsync(int id);
+    Task<Event?> GetByIdAsync(int id);
+    Task<List<Event>> GetUpcomingAsync();
+    
 }

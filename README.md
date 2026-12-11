@@ -68,7 +68,7 @@ The API runs on http://localhost:5209. Swagger UI is at http://localhost:5209/sw
 
 ### 4. Test with Bruno
 
-Make sure the API is running, then open Bruno and send requests to `http://localhost:5209`, e.g. `GET http://localhost:5209/api/events`.
+Make sure the API is running, then open Bruno and send requests to `http://localhost:5209`, e.g. `GET http://localhost:5209/api/events/upcoming`.
 
 ## Migrations
 
