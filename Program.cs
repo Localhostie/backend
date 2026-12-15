@@ -26,6 +26,16 @@ builder.Services.AddScoped<IEventDetailsService, EventDetailsService>();
 builder.Services.AddScoped<IEventService, EventService>();
 
 
+// Setting up CORS
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy => policy
+        .WithOrigins(allowedOrigins)
+        .AllowAnyHeader()           // Lets the authorization bearer <token> through
+        .AllowAnyMethod()));
+        // .AllowCredentials()));   // Only needed if the login token is sent as a cookie (Might add later)
+
 var app = builder.Build();
 
 // `dotnet run -- seed` / `dotnet run -- reset`: run once and exit instead of starting the API.
@@ -59,6 +69,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors();
 
 app.UseAuthorization();
 
