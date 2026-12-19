@@ -1,0 +1,31 @@
+name: Deploy API (dev)
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+permissions:
+    id-token: write
+    contents: read
+    packages: write
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: 10.0.x
+            - uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+            - run: dotnet publish Lokallagsportalen.csproj -t:PublishContainer -p:ContainerRegistry=ghcr.io -p:ContainerRepository=localhostie/backend -p:ContainerImageTag=${{ github.sha }}
+            - uses: azure/login@v2
+              with:
+                  client-id: ${{ vars.AZURE_CLIENT_ID }}
+                  tenant-id: ${{ vars.AZURE_TENANT_ID }}
+                  subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+            - run: |
+                  az extension add --name containerapp --upgrade --yes
+                  az containerapp update -g ${{ vars.AZURE_RESOURCE_GROUP }} -n ca-lokallag-api-dev --image ghcr.io/localhostie/backend:${{ github.sha }}
