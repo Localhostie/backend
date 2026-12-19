@@ -35,7 +35,9 @@ public static class Seed
             return;
         }
 
-        var firstStart = new DateTime(2027, 3, 4, 18, 0, 0, DateTimeKind.Utc);
+        // Norwegian clock time, converted per event since the weeks cross into summer time.
+        var norway = TimeZoneInfo.FindSystemTimeZoneById("Europe/Oslo");
+        var firstStart = new DateTime(2027, 3, 4, 18, 0, 0);
         var eventNo = 0;
 
         foreach (var (cityName, parishNames) in CityParishes)
@@ -47,7 +49,8 @@ public static class Seed
                 foreach (var side in new[] { "Nord", "Sør" })
                 {
                     var template = EventTemplates[eventNo % EventTemplates.Length];
-                    var start = firstStart.AddDays(7 * eventNo); // one event per week, Thursdays 18:00
+                    // One event per week, Thursdays 18:00 in Norway, stored as UTC.
+                    var start = TimeZoneInfo.ConvertTimeToUtc(firstStart.AddDays(7 * eventNo), norway);
                     parish.Lokallags.Add(new Lokallag
                     {
                         Name = $"{parishName} {side} Lokallag",
