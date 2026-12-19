@@ -1,0 +1,23 @@
+name: CI
+
+on:
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    backend-build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: 10.0.x
+
+            - run: dotnet restore Lokallagsportalen.slnx
+            - run: dotnet build Lokallagsportalen.slnx --no-restore --configuration Release
+            # When you add a test project to the .slnx, uncomment:
+            # - run: dotnet test Lokallagsportalen.slnx --no-build --configuration Release
