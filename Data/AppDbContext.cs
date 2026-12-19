@@ -1,5 +1,6 @@
 using Lokallagsportalen.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Lokallagsportalen.Data;
 
@@ -11,6 +12,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Event> Events => Set<Event>();
     public DbSet<User> Users => Set<User>();
     public DbSet<Registration> Registrations => Set<Registration>();
+
+    // All DateTimes are stored as UTC, but datetime2 keeps no zone, so EF reads them back as
+    // Unspecified and the JSON lacks the "Z". This covers DateTime? too.
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcConverter>();
+    }
+
+    private sealed class UtcConverter() : ValueConverter<DateTime, DateTime>(
+        v => v,
+        v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
