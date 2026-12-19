@@ -11,8 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default"),
+        sql => sql.EnableRetryOnFailure()));
 
 builder.Services.AddExceptionHandler<AppExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -24,7 +24,6 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IEventDetailsService, EventDetailsService>();
 builder.Services.AddScoped<IEventService, EventService>();
-
 
 // Setting up CORS
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
@@ -55,11 +54,17 @@ if (args is ["seed" or "reset"])
     return 0;
 }
 
+if (app.Configuration.GetValue<bool>("Database:MigrateAndSeed"))
+{
+    using var scope = app.Services.CreateScope();
+    Seed.Run(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+}
+
 // Configure the HTTP request pipeline.
 // First, so it catches exceptions thrown anywhere after it.
 app.UseExceptionHandler();
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
 {
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
