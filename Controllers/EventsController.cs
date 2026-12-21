@@ -1,5 +1,4 @@
 using Lokallagsportalen.DTOs;
-using Lokallagsportalen.Models.DTOs;
 using Lokallagsportalen.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 

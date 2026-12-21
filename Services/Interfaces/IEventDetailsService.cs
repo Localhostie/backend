@@ -1,4 +1,4 @@
-﻿using Lokallagsportalen.Models.DTOs;
+﻿using Lokallagsportalen.DTOs;
 
 namespace Lokallagsportalen.Services.Interfaces;
 

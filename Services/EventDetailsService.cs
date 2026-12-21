@@ -1,5 +1,5 @@
 ﻿using Lokallagsportalen.Exceptions;
-using Lokallagsportalen.Models.DTOs;
+using Lokallagsportalen.DTOs;
 using Lokallagsportalen.Repositories.Interfaces;
 using Lokallagsportalen.Services.Interfaces;
 
