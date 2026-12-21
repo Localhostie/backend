@@ -34,6 +34,7 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy
         .WithOrigins(allowedOrigins)
+        .SetIsOriginAllowedToAllowWildcardSubdomains() // Allows "https://*.example.com", used for PR previews
         .AllowAnyHeader()           // Lets the authorization bearer <token> through
         .AllowAnyMethod()));
         // .AllowCredentials()));   // Only needed if the login token is sent as a cookie (Might add later)
